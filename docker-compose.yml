@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: m.daocloud.io/docker.io/library/mongo:6.0
+    container_name: reservation-mongodb
+    environment:
+      MONGO_INITDB_DATABASE: reservation
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - reservation-network
+    command: mongod --noauth
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: reservation-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/reservation
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - PORT=3000
+    depends_on:
+      - mongodb
+    networks:
+      - reservation-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: reservation-frontend
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - reservation-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  reservation-network:
+    driver: bridge

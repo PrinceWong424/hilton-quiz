@@ -1,0 +1,96 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateReservationInput {
+  arrivalTime: String!
+  guestEmail: String!
+  guestName: String!
+  guestPhone: String!
+  tableSize: Int!
+  userId: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  approveReservation(id: String!): ReservationType!
+  cancelReservation(id: String!): ReservationType!
+  completeReservation(id: String!): ReservationType!
+  createReservation(input: CreateReservationInput!): ReservationType!
+  deleteReservation(id: String!): Boolean!
+  updateReservation(id: String!, input: UpdateReservationInput!): ReservationType!
+}
+
+type Query {
+  getAllReservations(filter: ReservationFilterInput): [ReservationType!]!
+  getMe: UserType!
+  getMyReservations: [ReservationType!]!
+  getUser(id: String!): UserType!
+}
+
+input ReservationFilterInput {
+  endDate: DateTime
+  startDate: DateTime
+  status: ReservationStatus
+}
+
+"""预订状态"""
+enum ReservationStatus {
+  APPROVED
+  CANCELLED
+  COMPLETED
+  REQUESTED
+}
+
+type ReservationType {
+  _id: ID!
+  arrivalTime: DateTime!
+  createdAt: DateTime!
+  guestEmail: String!
+  guestName: String!
+  guestPhone: String!
+  status: String!
+  tableSize: Int!
+  updatedAt: DateTime!
+  userId: String
+}
+
+input UpdateReservationInput {
+  arrivalTime: DateTime
+  guestEmail: String
+  guestName: String
+  guestPhone: String
+  status: ReservationStatus
+  tableSize: Int
+}
+
+type User {
+  _id: String!
+  createdAt: DateTime!
+  email: String!
+  name: String!
+  phone: String!
+  role: UserRole!
+  updatedAt: DateTime!
+}
+
+"""用户角色"""
+enum UserRole {
+  ADMIN
+  GUEST
+  STAFF
+}
+
+type UserType {
+  _id: ID!
+  createdAt: DateTime!
+  email: String!
+  name: String!
+  phone: String!
+  role: String!
+  updatedAt: DateTime!
+}

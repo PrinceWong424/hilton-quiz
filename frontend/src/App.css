@@ -1,0 +1,14 @@
+/* App component specific styles */
+.app-container {
+  min-height: 100vh;
+  background-color: white;
+}
+
+
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0;
+  }
+}
